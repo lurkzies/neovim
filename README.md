@@ -87,10 +87,23 @@ The configuration integrates multiple language servers to provide IDE features (
 
 Route used here: pre-render with [mermaid-cli](https://github.com/mermaid-js/mermaid-cli) and embed the SVG. On Arch: `sudo pacman -Syu mermaid-cli` (otherwise `npm i -g @mermaid-js/mermaid-cli` with a user-writable npm prefix).
 
-Typst cannot render the HTML text labels Mermaid emits by default ([typst#1421](https://github.com/typst/typst/issues/1421): boxes appear with no text), so disable them with a config file `mermaid.json`:
+Typst cannot render the HTML text labels Mermaid emits by default ([typst#1421](https://github.com/typst/typst/issues/1421): boxes appear with no text), so disable them in a `mermaid.json`. Also set `fontFamily` to a font Typst will actually use (Mermaid measures text in Chromium, so a mismatched font clips labels), and use the `base` theme for clean colours:
 
 ```json
-{ "htmlLabels": false, "flowchart": { "htmlLabels": false } }
+{
+  "theme": "base",
+  "htmlLabels": false,
+  "flowchart": { "htmlLabels": false, "curve": "basis", "padding": 18 },
+  "themeVariables": {
+    "fontFamily": "Noto Sans",
+    "fontSize": "18px",
+    "primaryColor": "#dbeafe",
+    "primaryBorderColor": "#3b82f6",
+    "primaryTextColor": "#111111",
+    "lineColor": "#555555",
+    "edgeLabelBackground": "#ffffff"
+  }
+}
 ```
 
 ```bash
