@@ -24,7 +24,7 @@
 
 ### [] Steps to Install on Linux and Windows
 
-1. Install [Neovim](https://neovim.io/) (version 0.9+ recommended).
+1. Install [Neovim](https://neovim.io/) (version 0.12+ recommended; the config uses 0.11+ APIs).
 2. Clone this repository into your Neovim config directory:
 
     ```bash

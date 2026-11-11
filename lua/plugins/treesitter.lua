@@ -1,9 +1,10 @@
--- lua/plugins/treesitter.lua
-
-local treesitter_configs = require('nvim-treesitter.configs')
-
-treesitter_configs.setup {
-  highlight = {
-    enable = true, -- Enable syntax highlighting
-  },
+return { -- Treesitter (rewritten in phase 3)
+  "nvim-treesitter/nvim-treesitter",
+  event = "BufRead",
+  build = ":TSUpdate",
+  config = function()
+    require("nvim-treesitter.configs").setup({
+      highlight = { enable = true },
+    })
+  end,
 }

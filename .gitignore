@@ -8,3 +8,6 @@
 !lua/**
 !README.md
 !lazy-lock.json
+!tests/
+!tests/**
+!CHANGELOG.md
