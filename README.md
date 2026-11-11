@@ -21,6 +21,9 @@
 - git
 - npm
 - unzip
+- curl, tar
+- a C compiler (gcc/clang)
+- [`tree-sitter-cli`](https://github.com/tree-sitter/tree-sitter/blob/master/crates/cli/README.md) ≥ 0.26.1 (from your package manager, not npm) – nvim-treesitter's `main` branch compiles parsers locally
 
 ### [] Steps to Install on Linux and Windows
 
@@ -46,7 +49,7 @@
 **Theme:** [TokyoNight](https://github.com/folke/tokyonight.nvim)
 
 **Plugins:**
-- [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) – For enhanced code parsing and syntax highlighting
+- [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) (`main` branch, Neovim 0.12+) – Parser installation and queries; highlighting is started with `vim.treesitter.start()`. On the very first launch parsers install in the background, so reopen a file if it isn't highlighted yet
 - [vim-fugitive](https://github.com/tpope/vim-fugitive) – A Git integration plugin (allows Git commands and status inside Neovim)
 - [nvim-cmp](https://github.com/hrsh7th/nvim-cmp) – An autocompletion engine for Neovim, providing intelligent code completion suggestions. This is used in tandem with LuaSnip (snippet engine) and additional completion sources.
 - [Mason.nvim](https://github.com/mason-org/mason.nvim) + [mason-lspconfig.nvim](https://github.com/mason-org/mason-lspconfig.nvim) – Install language servers and enable them through Neovim’s native `vim.lsp.config` / `vim.lsp.enable`.
