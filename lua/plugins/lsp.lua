@@ -19,6 +19,7 @@ return {
         "html",
         "cssls",
         "docker_compose_language_service",
+        "tinymist", -- Typst (bundles the compiler and typstyle)
       },
     },
     config = function(_, opts)
@@ -37,6 +38,16 @@ return {
         settings = {
           typescript = { format = { indentSize = 2, tabSize = 2 } },
           javascript = { format = { indentSize = 2, tabSize = 2 } },
+        },
+      })
+
+      -- Typst. Formatting/export settings go in `settings`; do NOT set on_attach here: it would
+      -- replace nvim-lspconfig's lsp/tinymist.lua on_attach, which defines :LspTinymist* commands.
+      vim.lsp.config("tinymist", {
+        settings = {
+          formatterMode = "typstyle",
+          exportPdf = "onSave",
+          semanticTokens = "disable",
         },
       })
 
@@ -61,6 +72,26 @@ return {
           vim.keymap.set("n", "<leader>gr", vim.lsp.buf.references, o)
           vim.keymap.set("n", "<leader>d", vim.diagnostic.open_float, o)
           vim.keymap.set("n", "<leader>f", function() vim.lsp.buf.format({ async = true }) end, o)
+
+          -- tinymist: pin/unpin the main file of a multi-file Typst project
+          -- (tinymist editors/neovim/README.md; vim.v.null, not nil, unpins)
+          local client = vim.lsp.get_client_by_id(args.data.client_id)
+          if client and client.name == "tinymist" then
+            vim.keymap.set("n", "<leader>tp", function()
+              client:exec_cmd({
+                title = "pin",
+                command = "tinymist.pinMain",
+                arguments = { vim.api.nvim_buf_get_name(bufnr) },
+              }, { bufnr = bufnr })
+            end, { buffer = bufnr, desc = "[T]inymist [P]in main file" })
+            vim.keymap.set("n", "<leader>tu", function()
+              client:exec_cmd({
+                title = "unpin",
+                command = "tinymist.pinMain",
+                arguments = { vim.v.null },
+              }, { bufnr = bufnr })
+            end, { buffer = bufnr, desc = "[T]inymist [U]npin main file" })
+          end
 
           -- Capability is checked at save time, not attach time: some servers
           -- (e.g. tinymist) register formatting dynamically after attaching.

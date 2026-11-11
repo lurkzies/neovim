@@ -55,6 +55,7 @@
 - [Mason.nvim](https://github.com/mason-org/mason.nvim) + [mason-lspconfig.nvim](https://github.com/mason-org/mason-lspconfig.nvim) – Install language servers and enable them through Neovim’s native `vim.lsp.config` / `vim.lsp.enable`.
 - [nvim-telescope](https://github.com/nvim-telescope/telescope.nvim) – Fuzzy finder plugin for quick file searching, text grep, and other finder UI functionality
 - [nvim-tree.lua](https://github.com/nvim-tree/nvim-tree.lua) – File explorer tree plugin, providing a file browsing side panel
+- [typst-preview.nvim](https://github.com/chomosuke/typst-preview.nvim) – Live browser preview for Typst (`:TypstPreview`)
 - [vim-be-good](https://github.com/ThePrimeagen/vim-be-good) – A game plugin to practice Vim motions and improve editing speed
 
 ## [] LSP 🔡
@@ -67,5 +68,32 @@ The configuration integrates multiple language servers to provide IDE features (
 - JavaScript/TypeScript ([TypeScript Language Server](https://github.com/typescript-language-server/typescript-language-server))
 - HTML ([VSCode HTML Language Service](https://github.com/microsoft/vscode-html-languageservice))
 - CSS ([VSCode CSS Language Service](https://github.com/microsoft/vscode-css-languageservice))
+- Typst ([tinymist](https://github.com/Myriad-Dreamin/tinymist))
 - Nix ([nil](https://github.com/oxalica/nil))
 - Docker Compose ([Docker Compose Language Service](https://github.com/microsoft/compose-language-service))
+
+## [] Typst ✒️
+
+`.typ` files are detected as `typst` natively by Neovim. Mason installs `tinymist` (which bundles the Typst compiler and the `typstyle` formatter); the tree-sitter `typst` parser is installed automatically.
+
+- **Formatting:** `typstyle` via tinymist, on save and with `gq` / `<leader>f`.
+- **PDF export:** on save (`exportPdf = "onSave"`); `:LspTinymistExportPdf` / `ExportSvg` / `ExportPng` export on demand.
+- **Live preview:** `:TypstPreview`, `:TypstPreviewStop`, `:TypstPreviewToggle` ([typst-preview.nvim](https://github.com/chomosuke/typst-preview.nvim)). It downloads its own tinymist and websocat, independent of the Mason one.
+- **Multi-file projects:** `<leader>tp` pins the current file as the main file, `<leader>tu` unpins it.
+
+> tinymist registers formatting dynamically shortly after attaching, so `gq` can briefly fall back to Neovim's own formatting right after opening a file.
+
+### Mermaid diagrams in Typst
+
+Route used here: pre-render with [mermaid-cli](https://github.com/mermaid-js/mermaid-cli) and embed the SVG:
+
+```bash
+npm i -g @mermaid-js/mermaid-cli
+mmdc -i diagram.mmd -o diagram.svg
+```
+
+```typst
+#figure(image("diagram.svg", width: 60%), caption: [My diagram])
+```
+
+Alternative (not configured): Typst packages such as `@preview/merman` render Mermaid at compile time; tinymist currently bundles Typst 0.15.x.
