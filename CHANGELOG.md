@@ -16,7 +16,7 @@
 Tests: `tests/run.sh tests/<file>.lua` (isolated XDG dirs under `~/.cache/nvim-config-tests`).
 
 ### Not verified from a first-party source
-- Mermaid rendering with `mmdc` (not installed here). Only `#image("x.svg")` embedding was verified, with a hand-written SVG and tinymist's bundled Typst 0.15.1.
+- Mermaid via `mmdc` 12.2.0 was verified: default SVGs lose all text in Typst (foreignObject, typst#1421); with `htmlLabels: false` labels render. Verified on a flowchart only; other diagram types untested.
 - `@preview/merman` (Route A): package not inspected. Typst version requirement only checked indirectly.
 - Wider `root_markers` (e.g. `typst.toml`): no upstream doc found, so left at lspconfig's `.git` default.
 - Windows install path and zathura/PDF-viewer flow (not tested).
