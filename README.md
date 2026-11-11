@@ -49,8 +49,7 @@
 - [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) – For enhanced code parsing and syntax highlighting
 - [vim-fugitive](https://github.com/tpope/vim-fugitive) – A Git integration plugin (allows Git commands and status inside Neovim)
 - [nvim-cmp](https://github.com/hrsh7th/nvim-cmp) – An autocompletion engine for Neovim, providing intelligent code completion suggestions. This is used in tandem with LuaSnip (snippet engine) and additional completion sources.
-- [lsp-zero.nvim](https://github.com/VonHeikemen/lsp-zero.nvim) – A convenient framework for configuring Neovim’s built-in LSP (Language Server Protocol) support. It works with nvim-lspconfig and mason.nvim to set up language servers easily
-- [Mason.nvim](https://github.com/williamboman/mason.nvim) – Tool manager that installs LSP servers, linters, and formatters. The config uses Mason to automatically install language servers for the languages of interest.
+- [Mason.nvim](https://github.com/mason-org/mason.nvim) + [mason-lspconfig.nvim](https://github.com/mason-org/mason-lspconfig.nvim) – Install language servers and enable them through Neovim’s native `vim.lsp.config` / `vim.lsp.enable`.
 - [nvim-telescope](https://github.com/nvim-telescope/telescope.nvim) – Fuzzy finder plugin for quick file searching, text grep, and other finder UI functionality
 - [nvim-tree.lua](https://github.com/nvim-tree/nvim-tree.lua) – File explorer tree plugin, providing a file browsing side panel
 - [vim-be-good](https://github.com/ThePrimeagen/vim-be-good) – A game plugin to practice Vim motions and improve editing speed
