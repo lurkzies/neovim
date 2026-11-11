@@ -3,5 +3,8 @@ return { -- Live web preview for Typst (:TypstPreview). Downloads its own tinymi
   "chomosuke/typst-preview.nvim",
   ft = "typst",
   version = "1.*",
+  keys = {
+    { "<leader>tv", "<cmd>TypstPreviewToggle<cr>", ft = "typst", desc = "[T]ypst [V]iew: toggle preview" },
+  },
   opts = {},
 }

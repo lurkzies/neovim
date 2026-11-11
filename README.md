@@ -78,7 +78,7 @@ The configuration integrates multiple language servers to provide IDE features (
 
 - **Formatting:** `typstyle` via tinymist, on save and with `gq` / `<leader>f`.
 - **PDF export:** on save (`exportPdf = "onSave"`); `:LspTinymistExportPdf` / `ExportSvg` / `ExportPng` export on demand.
-- **Live preview:** `:TypstPreview`, `:TypstPreviewStop`, `:TypstPreviewToggle` ([typst-preview.nvim](https://github.com/chomosuke/typst-preview.nvim)). It downloads its own tinymist and websocat, independent of the Mason one.
+- **Live preview:** `:TypstPreview`, `:TypstPreviewStop`, `:TypstPreviewToggle`, or `<leader>tv` to toggle ([typst-preview.nvim](https://github.com/chomosuke/typst-preview.nvim)). It downloads its own tinymist and websocat, independent of the Mason one.
 - **Multi-file projects:** `<leader>tp` pins the current file as the main file, `<leader>tu` unpins it.
 
 > tinymist registers formatting dynamically shortly after attaching, so `gq` can briefly fall back to Neovim's own formatting right after opening a file.
