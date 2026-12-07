@@ -7,8 +7,6 @@ vim.opt.syntax = 'on'            -- Enable syntax highlighting
 
 -- Keybindings:
 
--- Nvim-Tree
-vim.api.nvim_set_keymap('n', '<leader>e', ':NvimTreeToggle<CR>', { noremap = true, silent = true })
 -- Nvim-Telescope
 vim.api.nvim_set_keymap('n', '<leader>ff', ':Telescope find_files<CR>', { noremap = true, silent = true})
 -- Remove arrow key navigation (Normal Mode)

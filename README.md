@@ -8,10 +8,10 @@
 - Autocompletion for multiple languages
 - Dark, but colourful theme
 - Fuzzy file finding
-- File explorer tree
+- Yazi file manager (floating window)
 - Relative line numbers
 - Tab indentation set to two spaces
-- Most keymaps are default, besides a couple for Nvim-Tree and Telescope (see /lua/general.lua)
+- Most keymaps are default, besides a couple for Yazi and Telescope (see /lua/general.lua)
 - Removed arrow keys for movement in all modes
 
 ## [] Installation ⚙️
@@ -54,7 +54,7 @@
 - [nvim-cmp](https://github.com/hrsh7th/nvim-cmp) – An autocompletion engine for Neovim, providing intelligent code completion suggestions. This is used in tandem with LuaSnip (snippet engine) and additional completion sources.
 - [Mason.nvim](https://github.com/mason-org/mason.nvim) + [mason-lspconfig.nvim](https://github.com/mason-org/mason-lspconfig.nvim) – Install language servers and enable them through Neovim’s native `vim.lsp.config` / `vim.lsp.enable`.
 - [nvim-telescope](https://github.com/nvim-telescope/telescope.nvim) – Fuzzy finder plugin for quick file searching, text grep, and other finder UI functionality
-- [nvim-tree.lua](https://github.com/nvim-tree/nvim-tree.lua) – File explorer tree plugin, providing a file browsing side panel
+- [yazi.nvim](https://github.com/mikavilpas/yazi.nvim) – Opens the [Yazi](https://github.com/sxyazi/yazi) file manager in a floating window (`<leader>e`); also opens when you run `nvim <directory>`. Requires `yazi` on your PATH
 - [typst-preview.nvim](https://github.com/chomosuke/typst-preview.nvim) – Live browser preview for Typst (`:TypstPreview`)
 - [vim-be-good](https://github.com/ThePrimeagen/vim-be-good) – A game plugin to practice Vim motions and improve editing speed
 

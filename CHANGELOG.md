@@ -1,5 +1,13 @@
 # Changelog
 
+## yazi (2026-12-07)
+
+| Change | Why | Upstream source |
+|---|---|---|
+| nvim-tree.lua removed; yazi.nvim added, `<leader>e` opens Yazi (`<leader>cw` at cwd, `<C-Up>` resumes) | Yazi replaces the side-panel tree as the file explorer | yazi.nvim `README.md` |
+| `open_for_directories = true`, netrw disabled in `init` | `nvim <dir>` opens Yazi; netrw would otherwise claim the directory buffer first | yazi.nvim `README.md` (replacing netrw) |
+| nvim-web-devicons moved to telescope.nvim's `dependencies` | It was only pulled in by nvim-tree; Telescope uses it for file icons when present | telescope.nvim `README.md` |
+
 ## typst-modernize (2026-11-10) — requires Neovim 0.12+
 
 | Change | Why | Upstream source |
